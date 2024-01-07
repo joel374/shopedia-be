@@ -1,31 +1,31 @@
-const express = require("express")
-const router = express.Router()
-const { RegisterController } = require("../controllers/RegisterController")
-const { body } = require("express-validator")
-const { authController } = require("../controllers/authController")
-const { verifyToken } = require("../middlewares/authMiddleware")
+const express = require("express");
+const router = express.Router();
+const { registerController } = require("../controllers/registerController");
+const { body } = require("express-validator");
+const { authController } = require("../controllers/authController");
+const { verifyToken } = require("../middlewares/authMiddleware");
 const {
   validateRegisterEmail,
   validateRegisterPassword,
-} = require("../middlewares/validatorMiddleware")
+} = require("../middlewares/validatorMiddleware");
 
 router.post(
   "/registerEmail",
   validateRegisterEmail,
-  RegisterController.sendEmailRegister
-)
+  registerController.sendEmailRegister
+);
 router.post(
   "/registerPassword",
   validateRegisterPassword,
-  RegisterController.makePassword
-)
+  registerController.makePassword
+);
 router.post(
   "/loginSocialMedia",
   validateRegisterEmail,
-  RegisterController.loginWithSocialMedia
-)
+  registerController.loginWithSocialMedia
+);
 
-router.post("/request-reset-password", authController.requestResetPassword)
+router.post("/request-reset-password", authController.requestResetPassword);
 router.patch(
   "/confirm-reset-password",
   body("newPassword", "Password not strong enough").isStrongPassword({
@@ -36,9 +36,9 @@ router.patch(
     minLowercase: 1,
   }),
   authController.inputNewPassword
-)
+);
 
-router.post("/login", authController.loginUser)
-router.get("/refresh-token", verifyToken, authController.refreshToken)
-router.post("/loginSocialMedia", authController.loginWithSocialMedia)
-module.exports = router
+router.post("/login", authController.loginUser);
+router.get("/refresh-token", verifyToken, authController.refreshToken);
+router.post("/loginSocialMedia", authController.loginWithSocialMedia);
+module.exports = router;

@@ -12,7 +12,7 @@ const { sign } = require("../lib/verification");
 const { signToken, decode } = require("../lib/jwt");
 const bcrypt = require("bcrypt");
 
-const RegisterController = {
+const registerController = {
   sendEmailRegister: async (req, res) => {
     try {
       const { email } = req.body;
@@ -200,4 +200,4 @@ const RegisterController = {
   },
 };
 
-module.exports = { RegisterController };
+module.exports = { registerController };
