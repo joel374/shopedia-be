@@ -3,6 +3,11 @@ node_modules
 logs
 *.log
 .DS_Store
-public/uploads
-dist
-public
+temp
+
+# Public folder (keep folder structure, ignore content)
+public/*
+!public/.gitkeep
+!public/robots.txt
+public/uploads/*
+!public/uploads/.gitkeep
